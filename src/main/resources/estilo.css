@@ -1,4 +1,4 @@
-Button { -fx-background-color: #efb972;
+Button { -fx-background-color: #72a4ef;
     -fx-border-color: #ffffff;
     -fx-border-width: 2;
     -fx-text-fill: #FFFFFF;
@@ -10,12 +10,12 @@ Button { -fx-background-color: #efb972;
 }
 
 
-Button:hover { -fx-background-color: #333333;
+Button:hover { -fx-background-color: #2639a3;
     -fx-font-size: 15px;
 }
 
 Button:pressed { -fx-background-color: #FFFFFF;
-    -fx-text-fill: #f3a66d;
+    -fx-text-fill: #1c3bd5;
     -fx-font-weight: bold;
 }
 

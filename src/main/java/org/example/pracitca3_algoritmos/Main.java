@@ -8,6 +8,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class Main extends Application {
@@ -34,7 +35,7 @@ public class Main extends Application {
         //Este boton nos manda a otro Stage de la clase Juego y cambia de ventana
         btnJugar.setOnAction(e -> {
             JuegoGUI vista = new JuegoGUI(stage);
-            vista.mostrar();
+            vista.start(stage);
         });
 
         //guardamos los botones en un hbox y lo centramos
@@ -42,7 +43,7 @@ public class Main extends Application {
         menu.setAlignment(Pos.BOTTOM_CENTER);
 
         //guardamos el fondo y los botones en un stackpane
-        StackPane root = new StackPane(fondo, menu);
+        StackPane root = new StackPane(fondo,menu);
 
         //Creamos la escena, guardamos la root e implementamos css
         Scene scene = new Scene(root, 1024, 500);

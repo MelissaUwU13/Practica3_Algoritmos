@@ -3,15 +3,16 @@ package org.example.pracitca3_algoritmos;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
+import java.util.ArrayList;
 
 public class Grafica2 extends VBox {
+    private GraficaBase grafica;
+    private Button regresar;
 
-    private Button back;
-    private GraficaBase graph;
-
-    public Grafica2(){
-        back=new Button("<<");
-        back.setStyle("-fx-border-radius: 10;" +
+    public Grafica2() {
+        grafica = new GraficaBase("Throughput", "Personas procesadas");
+        regresar = new Button("<< Volver");
+        regresar.setStyle("-fx-border-radius: 10;" +
                 "-fx-border-color: rgb(76,100,228);" +
                 "-fx-background-radius: 10;" +
                 "-fx-background-color: rgb(114,164,239);" +
@@ -19,18 +20,16 @@ public class Grafica2 extends VBox {
                 "-fx-font-family: 'Book Antiqua';" +
                 "-fx-text-fill: #000000;" +
                 "-fx-font-weight: bold;" );
-        graph=new GraficaBase("Troghput", "Troughput");
         this.setAlignment(Pos.CENTER);
-
-        this.getChildren().addAll( graph, back);
+        this.getChildren().addAll(grafica, regresar);
     }
 
-
-    public Button getBack() {
-        return back;
+    public void actualizar(TheDiceGame juego) {
+        ArrayList<Integer> throughput = juego.getTroughput();
+        grafica.actualizarGrafica(throughput, "Throughput acumulado");
     }
 
-    public GraficaBase getGraph() {
-        return graph;
+    public Button volver() {
+        return regresar;
     }
 }

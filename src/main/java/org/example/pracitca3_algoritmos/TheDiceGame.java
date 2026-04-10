@@ -5,9 +5,9 @@ import java.util.ArrayList;
 public class TheDiceGame {
     private ArrayList<Jugador> jugadores;
 
-    //cambiar nombres
     private ArrayList<Integer> troughput;
-    private ArrayList<Integer> numberInSystem;
+    private ArrayList<Integer> NumeroSistema;
+    private ArrayList<ArrayList<Integer>> ActividadHistorial;
 
     private int turnos;
     private int procesados;
@@ -15,6 +15,7 @@ public class TheDiceGame {
 
     public TheDiceGame() {
         reiniciar();
+        ActividadHistorial = new ArrayList<>();
     }
 
     public void reiniciar() {
@@ -24,8 +25,9 @@ public class TheDiceGame {
 
         //cambiar nombres
         troughput = new ArrayList<>();
-        numberInSystem = new ArrayList<>();
-        numberInSystem.add(36);
+        NumeroSistema = new ArrayList<>();
+        NumeroSistema.add(36);
+        ActividadHistorial = new ArrayList<>();
 
         enSistema = 36;
 
@@ -49,24 +51,23 @@ public class TheDiceGame {
     }
 
 
-
-
-    //MODIFICAR
+    //tirar el dado
     public void tirar() {
         if (JuegoTerminado()) return;
+
         for (Jugador p : jugadores) {
             p.tirarDado();
-            p.addRollHistory(p.getPersonasQuePuedeProcesar());
+            p.addTirarHistorial(p.getPersonasQuePuedeProcesar());
         }
     }
 
 
-    //MODIFICAR
+    //Mover las monedas de los jugadores
     public void mover() {
         if (JuegoTerminado()) return;
 
         for (int i = jugadores.size() - 2; i >= 0; i--) {
-            passDices(i);
+            movimientoDados(i);
         }
 
         Jugador primero = jugadores.get(0);
@@ -74,41 +75,42 @@ public class TheDiceGame {
         primero.ingresarMonedas(capacidad, true);
         enSistema += capacidad;
 
+        ArrayList<Integer> snapshot = new ArrayList<>();
+        for (Jugador j : jugadores) {
+            snapshot.add(j.getColaProcesamiento().getTamano());
+        }
+        ActividadHistorial.add(snapshot);
 
         turnos++;
-        numberInSystem.add(enSistema);
+        NumeroSistema.add(enSistema);
     }
 
 
-
-
-    public void passDices(int i) {
+    //movimiento de dados
+    public void movimientoDados(int i) {
         Jugador emisor = jugadores.get(i);
         Jugador receptor = jugadores.get(i + 1);
 
-        int capacidad = receptor.getPersonasQuePuedeProcesar(); // 🔥 cambio clave
-        int movedPeople = 0;
+        int capacidad = receptor.getPersonasQuePuedeProcesar();
+        int MonedasMovidas = 0;
 
-        // mover según capacidad del RECEPTOR
+        //mover según capacidad del RECEPTOR
         for (int j = 0; j < capacidad; j++) {
             if (!emisor.getColaProcesamiento().colaVacia()) {
                 receptor.recibirMonedas(emisor.eliminarMonedas());
-                movedPeople++;
+                MonedasMovidas++;
             }
         }
 
-        // salida del sistema
+        //salida del sistema
         if (i == jugadores.size() - 2) {
-            procesados += movedPeople;
-            enSistema -= movedPeople;
+            procesados += MonedasMovidas;
+            enSistema -= MonedasMovidas;
             troughput.add(procesados);
         }
 
-        emisor.addMoveHistory(movedPeople);
+        emisor.addMoverHistorial(MonedasMovidas);
     }
-
-
-
 
 
     public boolean JuegoTerminado() {
@@ -116,24 +118,20 @@ public class TheDiceGame {
     }
 
     //GETTERS
-    public ArrayList<Jugador> getPlayers() {
+    public ArrayList<Jugador> getJugadores() {
         return jugadores;
     }
 
-
-
-
-
-    //CAMBIAR NOMBRES
     public ArrayList<Integer> getTroughput() {
         return troughput;
     }
 
-    public ArrayList<Integer> getNumberInSystem() {
-        return numberInSystem;
+    public ArrayList<Integer> getNumeroSistema() {
+        return NumeroSistema;
     }
 
     public int getTurnos() {
         return turnos;
     }
+
 }

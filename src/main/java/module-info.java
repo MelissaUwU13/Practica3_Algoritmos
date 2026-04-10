@@ -10,6 +10,7 @@ module org.example.pracitca3_algoritmos {
     requires org.kordamp.bootstrapfx.core;
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
+    requires java.desktop;
 
     opens org.example.pracitca3_algoritmos to javafx.fxml;
     exports org.example.pracitca3_algoritmos;

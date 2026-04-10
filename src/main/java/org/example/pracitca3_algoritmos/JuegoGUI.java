@@ -99,6 +99,8 @@ public class JuegoGUI {
         stage.show();
     }
 
+
+    //GETTERS
     public Button getMoverButton() {
         return btnMover;
     }
@@ -115,32 +117,67 @@ public class JuegoGUI {
         return btnGrafica3;
     }
 
+
     public void actualizar(TheDiceGame juego) {
         labelTurnos.setText("Turno: " + juego.getTurnos());
 
-        for (int i = 0; i < juego.getPlayers().size(); i++) {
+        //actualizar todos los jugadores
+        for (int i = 0; i < juego.getJugadores().size(); i++) {
             VBox estacionBox = estacionesVBox[i];
-            Jugador jugador = juego.getPlayers().get(i);
+            Jugador jugador = juego.getJugadores().get(i);
 
-            // Actualizar el dado del jugador (imagen)
+            //Actualizar el dado del jugador
             int valorDado = jugador.getDado().getValor();
             dadosGUI[i].setValor(valorDado);
 
-            // Actualizar la imagen del jugador y su capacidad
+            //Actualizar la imagen del jugador y su capacidad
             VBox jugadorBox = (VBox) estacionBox.getChildren().get(1);
             jugadorBox.getChildren().clear();
             jugadorBox.getChildren().add(new JugadorGUI(jugador, i));
 
-            // Actualizar las monedas (personas en cola)
 
-            //CAMBIAR NAMES
+            //Actualizar las monedas
             FlowPane monedasPane = (FlowPane) estacionBox.getChildren().get(2);
             monedasPane.getChildren().clear();
-            Object[] personas = jugador.getColaProcesamiento().toArray();
-            for (Object obj : personas) {
-                Moneda persona = (Moneda) obj;   // ← convertir a monedas
-                monedasPane.getChildren().add(new MonedaGUI(persona.isNuevo())); // ← pasar si es nueva
+            Object[] monedas = jugador.getColaProcesamiento().toArray();
+            for (Object obj : monedas) {
+                Moneda monedaa = (Moneda) obj;
+                monedasPane.getChildren().add(new MonedaGUI(monedaa.isNuevo()));
             }
         }
+    }
+
+
+    public void mostrarGrafica1(TheDiceGame juego) {
+        Stage stageGrafica = new Stage();
+        Grafica1 grafica = new Grafica1(juego);  // pasa el juego
+        Scene scene = new Scene(grafica, 900, 600);
+        stageGrafica.setScene(scene);
+        stageGrafica.setTitle("Gráfica de Actividad (Tirar y Mover)");
+        stageGrafica.show();
+        Button back = grafica.btnVolver();
+        back.setOnAction(e -> stageGrafica.close());
+    }
+
+    public void mostrarGrafica2(TheDiceGame juego) {
+        Stage stageGrafica = new Stage();
+        Grafica2 grafica = new Grafica2();
+        grafica.actualizar(juego);
+        Scene scene = new Scene(grafica, 800, 600);
+        stageGrafica.setScene(scene);
+        stageGrafica.setTitle("Gráfica de Throughput");
+        stageGrafica.show();
+        grafica.volver().setOnAction(e -> stageGrafica.close());
+    }
+
+    public void mostrarGrafica3(TheDiceGame juego) {
+        Stage stageGrafica = new Stage();
+        Grafica3 grafica = new Grafica3();
+        grafica.update(juego);
+        Scene scene = new Scene(grafica, 800, 600);
+        stageGrafica.setScene(scene);
+        stageGrafica.setTitle("Gráfica de Número en Sistema");
+        stageGrafica.show();
+        grafica.getBack().setOnAction(e -> stageGrafica.close());
     }
 }

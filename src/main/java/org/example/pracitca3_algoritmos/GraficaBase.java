@@ -10,37 +10,35 @@ import java.util.ArrayList;
 
 public class GraficaBase extends VBox {
 
-    private BarChart <String, Number> barGraph;
+    private BarChart <String, Number> GraficaBarras;
     private XYChart.Series<String, Number> series;
 
-    public GraficaBase (String title, String yAxisLabel){
+    public GraficaBase (String titulo, String yAxisLabel){
         CategoryAxis xAxis = new CategoryAxis();
         xAxis.setLabel("Turnos");
 
         NumberAxis yAxis = new NumberAxis();
         yAxis.setLabel(yAxisLabel);
 
-        barGraph = new BarChart<>(xAxis, yAxis);
-        barGraph.setTitle(title);
+        GraficaBarras = new BarChart<>(xAxis, yAxis);
+        GraficaBarras.setTitle(titulo);
 
-        barGraph.setLegendVisible(false);
+        GraficaBarras.setLegendVisible(false);
 
         series = new XYChart.Series<>();
-        barGraph.getData().add(series);
+        GraficaBarras.getData().add(series);
 
-        this.getChildren().add(barGraph);
+        this.getChildren().add(GraficaBarras);
         this.setStyle("-fx-background-color: white; -fx-padding: 10;");
-        this.getStylesheets().add(getClass().getResource("/CSS/Styles.css").toExternalForm());
+        this.getStylesheets().add(getClass().getResource("/estilo.css").toExternalForm());
     }
 
-    public void updateChart(ArrayList<Integer> historyData) {
+    public void actualizarGrafica(ArrayList<Integer> data, String titulo) {
         series.getData().clear();
-
-        for (int i = 0; i < historyData.size(); i++) {
-            String turnoStr = String.valueOf(i + 1);
-
-            series.getData().add(new XYChart.Data<>(turnoStr, historyData.get(i)));
+        for (int i = 0; i < data.size(); i++) {
+            String turno = String.valueOf(i + 1);
+            series.getData().add(new XYChart.Data<>(turno, data.get(i)));
         }
-
+        GraficaBarras.setTitle(titulo);
     }
 }

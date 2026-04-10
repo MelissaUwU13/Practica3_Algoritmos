@@ -43,6 +43,20 @@ public class Controlador {
             vista.actualizar(juego);
         });
 
+
+        vista.getBtnGrafica1().setOnAction(e -> {
+            vista.mostrarGrafica1(juego);
+        });
+
+        vista.getBtnGrafica2().setOnAction(e -> {
+            vista.mostrarGrafica2(juego);
+        });
+
+        vista.getBtnGrafica3().setOnAction(e -> {
+            vista.mostrarGrafica3(juego);
+        });
+
+
         vista.actualizar(juego);
     }
 }

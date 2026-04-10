@@ -1,82 +1,114 @@
 package org.example.pracitca3_algoritmos;
 
 public class ColaCircular<T> {
+
     private T[] cola;
     private int inicio;
     private int fin;
-    private int max;
-    private int tamano;
 
-    public ColaCircular(int max) {
-        this.max = max;
-        this.cola = (T[]) new Object[max];
-        this.inicio = 0;
-        this.fin = 0;
-        this.tamano = 0;
+    public ColaCircular(int capacidad) {
+        cola = (T[]) new Object[capacidad];
+        inicio = -1;
+        fin = -1;
     }
 
     public ColaCircular() {
-        this(10);
+        cola = (T[]) new Object[5];
+        inicio = -1;
+        fin = -1;
     }
 
-    public void insertar(T obj) {
-        if (colaLlena()) {
+    public void insertarCircular(T dato){
+        if ((fin == cola.length - 1 && inicio == 0) || (fin + 1 == inicio)) {
             System.out.println("Desbordamiento");
             return;
         }
-        cola[fin] = obj;
-        fin = (fin + 1) % max;
-        tamano++;
+
+        if (inicio == -1) {
+            inicio = 0;
+            fin = 0;
+        } else {
+            if (fin == cola.length - 1) {
+                fin = 0;
+            } else {
+                fin++;
+            }
+        }
+
+        cola[fin] = dato;
     }
 
-    public T eliminar() {
-        if (colaVacia()) {
+    public T eliminarCircular(){
+        T dato = null;
+
+        if (inicio == -1) {
             System.out.println("Subdesbordamiento");
             return null;
         }
-        T obj = cola[inicio];
-        cola[inicio] = null;
-        inicio = (inicio + 1) % max;
-        tamano--;
-        return obj;
+
+        dato = cola[inicio];
+
+        if (inicio == fin) {
+            inicio = -1;
+            fin = -1;
+        } else {
+            if (inicio == cola.length - 1) {
+                inicio = 0;
+            } else {
+                inicio++;
+            }
+        }
+
+        return dato;
     }
 
-    public T verUltimo() {
-        if (tamano == 0) return null;
-        int lastIndex = (fin - 1 + max) % max;
-        return cola[lastIndex];
-    }
-
+    // ✅ ahora usa lógica correcta sin tamano
     public boolean colaLlena() {
-        return tamano == max;
+        return (fin == cola.length - 1 && inicio == 0) || (fin + 1 == inicio);
     }
 
     public boolean colaVacia() {
-        return tamano == 0;
+        return inicio == -1;
     }
 
     public int getTamano() {
-        return tamano;
+        if (inicio == -1) {
+            return 0;
+        }
+
+        if (fin >= inicio) {
+            return fin - inicio + 1;
+        } else {
+            return (cola.length - inicio) + (fin + 1);
+        }
     }
 
     @Override
     public String toString() {
+        if (colaVacia()) return "";
+
         StringBuilder sb = new StringBuilder();
         int index = inicio;
-        for (int i = 0; i < tamano; i++) {
-            sb.append(cola[index]);
-            index = (index + 1) % max;
+        int count = getTamano();
+
+        for (int i = 0; i < count; i++) {
+            sb.append(cola[index]).append(" ");
+            index = (index + 1) % cola.length;
         }
+
         return sb.toString();
     }
 
     public Object[] toArray() {
-        Object[] result = new Object[tamano];
+        int size = getTamano();
+        Object[] result = new Object[size];
+
         int index = inicio;
-        for (int i = 0; i < tamano; i++) {
+        for (int i = 0; i < size; i++) {
             result[i] = cola[index];
-            index = (index + 1) % max;
+            index = (index + 1) % cola.length;
         }
+
         return result;
     }
 }

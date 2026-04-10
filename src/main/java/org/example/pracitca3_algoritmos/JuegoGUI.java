@@ -14,7 +14,7 @@ import javafx.scene.control.ScrollPane;
 public class JuegoGUI {
     private Stage stage;
     private VBox[] estacionesVBox;
-    private Label[] dadosLabels;      // para mostrar el valor del dado de cada jugador
+    private DadoGUI[] dadosGUI;
     private Button btnMover, btnGrafica1, btnGrafica2, btnGrafica3;
     private Label labelTurnos;
 
@@ -25,8 +25,8 @@ public class JuegoGUI {
     public void start() {
         Image fondoImg = new Image(getClass().getResource("/img/fondoJuego.png").toExternalForm());
         ImageView fondo = new ImageView(fondoImg);
-        fondo.setFitWidth(1024);
-        fondo.setFitHeight(500);
+        fondo.setFitWidth(2000);
+        fondo.setFitHeight(900);
 
         labelTurnos = new Label("Turno: 0");
         labelTurnos.setStyle("-fx-text-fill: #000000; -fx-font-size: 18px; -fx-font-weight: bold;");
@@ -36,13 +36,13 @@ public class JuegoGUI {
         estacionesPanel.setPadding(new Insets(10));
 
         estacionesVBox = new VBox[10];
-        dadosLabels = new Label[10];
+        dadosGUI = new DadoGUI[10];
 
         for (int i = 0; i < 10; i++) {
             VBox estacion = new VBox(5);
             estacion.setAlignment(Pos.TOP_CENTER);
             estacion.setStyle("-fx-background-color: rgba(65,85,188,0.5); -fx-padding: 10;");
-            estacion.setPrefWidth(90);
+            estacion.setPrefWidth(115);
 
             Label titulo = new Label("Jugador " + (i + 1));
             titulo.setStyle("-fx-text-fill: white;");
@@ -53,17 +53,15 @@ public class JuegoGUI {
 
             // Contenedor de monedas (personas en cola)
             FlowPane monedasPane = new FlowPane(5, 5);
-            monedasPane.setPrefWrapLength(80);
+            monedasPane.setPrefWrapLength(100);
 
-            // Label para mostrar el dado del jugador
-            Label dadoLabel = new Label("🎲 ?");
-            dadoLabel.setStyle("-fx-text-fill: white; -fx-font-size: 14px;");
+            DadoGUI dadoGUI = new DadoGUI();
 
-            estacion.getChildren().addAll(titulo, jugadorBox, monedasPane, dadoLabel);
+            estacion.getChildren().addAll(titulo, jugadorBox,monedasPane, dadoGUI);
             estacionesPanel.getChildren().add(estacion);
 
             estacionesVBox[i] = estacion;
-            dadosLabels[i] = dadoLabel;
+            dadosGUI[i] = dadoGUI;
         }
 
         ScrollPane scrollEstaciones = new ScrollPane(estacionesPanel);
@@ -72,28 +70,28 @@ public class JuegoGUI {
         scrollEstaciones.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         scrollEstaciones.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scrollEstaciones.setStyle("-fx-background: transparent; -fx-background-color: transparent;");
-        scrollEstaciones.setMaxHeight(650);
+        scrollEstaciones.setMaxHeight(530);
 
         btnMover = new Button("TIRAR DADOS");
         btnMover.getStyleClass().add("boton-mover");
 
-        btnGrafica1 = new Button("Grafica 1");
+        btnGrafica1 = new Button("GRAFICA 1");
         btnGrafica1.getStyleClass().add("boton-grafica");
 
-        btnGrafica2 = new Button("Grafica 2");
+        btnGrafica2 = new Button("GRAFICA 2");
         btnGrafica2.getStyleClass().add("boton-grafica");
 
-        btnGrafica3 = new Button("Grafica 3");
+        btnGrafica3 = new Button("GRAFICA 3");
         btnGrafica3.getStyleClass().add("boton-grafica");
 
         HBox menu = new HBox(20, btnMover, btnGrafica1,btnGrafica2,btnGrafica3);
         menu.setAlignment(Pos.CENTER);
 
         VBox layout = new VBox(20, labelTurnos, scrollEstaciones, menu);
-        layout.setAlignment(Pos.CENTER);
+        layout.setAlignment(Pos.TOP_CENTER);
 
         StackPane root = new StackPane(fondo, layout);
-        Scene scene = new Scene(root, 1024, 500);
+        Scene scene = new Scene(root, 1364, 600);
         scene.getStylesheets().add("/estilo.css");
 
         stage.setScene(scene);
@@ -105,6 +103,18 @@ public class JuegoGUI {
         return btnMover;
     }
 
+    public Button getBtnGrafica1(){
+        return btnGrafica1;
+    }
+
+    public Button getBtnGrafica2(){
+        return btnGrafica2;
+    }
+
+    public Button getBtnGrafica3(){
+        return btnGrafica3;
+    }
+
     public void actualizar(TheDiceGame juego) {
         labelTurnos.setText("Turno: " + juego.getTurnos());
 
@@ -112,9 +122,9 @@ public class JuegoGUI {
             VBox estacionBox = estacionesVBox[i];
             Jugador jugador = juego.getPlayers().get(i);
 
-            // Actualizar el dado del jugador
+            // Actualizar el dado del jugador (imagen)
             int valorDado = jugador.getDado().getValor();
-            dadosLabels[i].setText("🎲 " + valorDado);
+            dadosGUI[i].setValor(valorDado);
 
             // Actualizar la imagen del jugador y su capacidad
             VBox jugadorBox = (VBox) estacionBox.getChildren().get(1);
@@ -122,21 +132,15 @@ public class JuegoGUI {
             jugadorBox.getChildren().add(new JugadorGUI(jugador, i));
 
             // Actualizar las monedas (personas en cola)
+
+            //CAMBIAR NAMES
             FlowPane monedasPane = (FlowPane) estacionBox.getChildren().get(2);
             monedasPane.getChildren().clear();
             Object[] personas = jugador.getColaProcesamiento().toArray();
             for (Object obj : personas) {
-                Jugadores persona = (Jugadores) obj;   // ← convertir a Jugadores
+                Moneda persona = (Moneda) obj;   // ← convertir a monedas
                 monedasPane.getChildren().add(new MonedaGUI(persona.isNuevo())); // ← pasar si es nueva
             }
         }
-    }
-
-    public void mostrarFin(int turnos) {
-        javafx.scene.control.Alert alert =
-                new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-        alert.setTitle("Juego terminado");
-        alert.setContentText("Se completaron los 20 turnos");
-        alert.showAndWait();
     }
 }

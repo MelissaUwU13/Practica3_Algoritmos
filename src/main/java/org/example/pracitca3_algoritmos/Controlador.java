@@ -6,6 +6,7 @@ public class Controlador {
     private Stage stage;
     private JuegoGUI vista;
     private TheDiceGame juego;
+    private boolean turnoRoll = true;
 
     public Controlador(Stage stage) {
         this.stage = stage;
@@ -16,24 +17,32 @@ public class Controlador {
     public void iniciar() {
         vista.start();
 
-        // Acción del botón Mover
+        vista.getMoverButton().setText("TIRAR DADOS");
+
         vista.getMoverButton().setOnAction(e -> {
-            if (juego.isGameOver()) {
-                vista.mostrarFin(juego.getTurnos());
+            //si se termina el juego, se reinicia el juego
+            if (juego.JuegoTerminado()) {
+                juego.reiniciar();
+                turnoRoll = true;
+                vista.getMoverButton().setText("TIRAR DADOS");
+                vista.actualizar(juego);
                 return;
             }
 
-            // 1. Tirar todos los dados
-            juego.roll();
+            if (turnoRoll) {
+                juego.tirar();
+                vista.getMoverButton().setText("MOVER");
+            }
 
-            // 2. Mover personas entre jugadores
-            juego.move();
+            else {
+                juego.mover();
+                vista.getMoverButton().setText("TIRAR DADOS");
+            }
 
-            // 3. Actualizar la interfaz
+            turnoRoll = !turnoRoll;
             vista.actualizar(juego);
         });
 
-        // Estado inicial
         vista.actualizar(juego);
     }
 }

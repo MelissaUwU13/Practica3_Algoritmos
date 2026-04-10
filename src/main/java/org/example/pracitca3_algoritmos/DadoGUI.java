@@ -1,59 +1,35 @@
 package org.example.pracitca3_algoritmos;
 
-import javafx.animation.RotateTransition;
-import javafx.animation.PauseTransition;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
-import javafx.scene.text.Text;
-import javafx.util.Duration;
 
 public class DadoGUI extends StackPane {
 
-    private Dado dado;
     private ImageView imagenDado;
-    private int ultimoValor;
 
     public DadoGUI() {
-        this.dado = new Dado();
-
         imagenDado = new ImageView();
-        imagenDado.setFitWidth(60);
-        imagenDado.setFitHeight(60);
+        imagenDado.setFitWidth(40);
+        imagenDado.setFitHeight(40);
         imagenDado.setPreserveRatio(true);
-
-        // Mostrar cara inicial
-        cargarImagenDado(1);
 
         getChildren().add(imagenDado);
 
-        setStyle("-fx-cursor: hand;");
+        //valor inicial
+        setValor(1);
     }
 
-    private void cargarImagenDado(int valor) {
-        try {
-            // 🎲 IMPORTANTE: nombres exactos de tus imágenes
-            String ruta = "/img/dado" + valor + ".png";
+    public void setValor(int valor) {
 
-            Image img = new Image(getClass().getResource(ruta).toExternalForm());
-            imagenDado.setImage(img);
+        //crea la ruta de la imagen del dado
+        String ruta = "/img/dado" + valor + ".png";
 
-        } catch (Exception e) {
-            // 🟡 fallback si falla la imagen
-            getChildren().clear();
+        //creamos la imagen
+        Image img = new Image(
+                getClass().getResource(ruta).toExternalForm()
+        );
 
-            javafx.scene.shape.Rectangle rect = new javafx.scene.shape.Rectangle(60, 60);
-            rect.setFill(javafx.scene.paint.Color.WHITE);
-            rect.setStroke(javafx.scene.paint.Color.BLACK);
-
-            Text texto = new Text(String.valueOf(valor));
-            texto.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
-
-            getChildren().addAll(rect, texto);
-        }
-    }
-
-    public int getUltimoValor() {
-        return ultimoValor;
+        imagenDado.setImage(img);
     }
 }

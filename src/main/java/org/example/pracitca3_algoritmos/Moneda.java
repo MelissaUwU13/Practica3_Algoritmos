@@ -1,13 +1,13 @@
 package org.example.pracitca3_algoritmos;
 
-public class Jugadores {
+public class Moneda {
     public boolean nuevo;
 
-    public Jugadores(){
+    public Moneda(){
         this.nuevo=true;
     }
 
-    public Jugadores(boolean nueva){
+    public Moneda(boolean nueva){
         this.nuevo= nueva;
     }
 
@@ -15,6 +15,8 @@ public class Jugadores {
         return nuevo;
     }
 
+
+    //lo uso??
     public void setNuevo(boolean nuevo) {
         this.nuevo = nuevo;
     }

@@ -3,91 +3,137 @@ package org.example.pracitca3_algoritmos;
 import java.util.ArrayList;
 
 public class TheDiceGame {
-    private ArrayList<Jugador> players;
+    private ArrayList<Jugador> jugadores;
+
+    //cambiar nombres
     private ArrayList<Integer> troughput;
     private ArrayList<Integer> numberInSystem;
+
     private int turnos;
     private int procesados;
     private int enSistema;
 
     public TheDiceGame() {
-        players = new ArrayList<>();
+        reiniciar();
+    }
+
+    public void reiniciar() {
+        jugadores = new ArrayList<>();
         turnos = 0;
         procesados = 0;
+
+        //cambiar nombres
         troughput = new ArrayList<>();
         numberInSystem = new ArrayList<>();
         numberInSystem.add(36);
+
         enSistema = 36;
-        initPlayers();   // ahora crea exactamente 10 jugadores
-        initPeople();
+
+        //creamos los jugadores
+        iniciarJugadores();
+        agregarMonedas();
     }
 
-    public void initPlayers() {
-        for (int i = 0; i < 10; i++) {   // 10 jugadores (índices 0..9)
-            players.add(new Jugador());
+
+    public void iniciarJugadores() {
+        for (int i = 0; i < 10; i++) {
+            jugadores.add(new Jugador());
         }
     }
 
-    public void initPeople() {
-        // Los primeros 9 jugadores reciben 4 personas cada uno (total 36)
-        for (int i = 0; i < players.size() - 1; i++) {
-            players.get(i).recievePeople(4, false);
+    public void agregarMonedas() {
+        //Los primeros 9 jugadores reciben 4 monedas cada uno (total 36 monedas)
+        for (int i = 0; i < jugadores.size() - 1; i++) {
+            jugadores.get(i).ingresarMonedas(4, false);
         }
     }
 
-    public void roll() {
-        if (isGameOver()) return;
-        for (Jugador p : players) {
+
+
+
+    //MODIFICAR
+    public void tirar() {
+        if (JuegoTerminado()) return;
+        for (Jugador p : jugadores) {
             p.tirarDado();
             p.addRollHistory(p.getPersonasQuePuedeProcesar());
         }
     }
 
-    public void move() {
-        if (isGameOver()) return;
-        // El bucle va desde el penúltimo jugador (índice 8) hasta el primero (0)
-        for (int i = players.size() - 2; i >= 0; i--) {
+
+    //MODIFICAR
+    public void mover() {
+        if (JuegoTerminado()) return;
+
+        for (int i = jugadores.size() - 2; i >= 0; i--) {
             passDices(i);
         }
+
+        Jugador primero = jugadores.get(0);
+        int capacidad = primero.getPersonasQuePuedeProcesar();
+        primero.ingresarMonedas(capacidad, true);
+        enSistema += capacidad;
+
+
         turnos++;
         numberInSystem.add(enSistema);
     }
 
+
+
+
     public void passDices(int i) {
-        Jugador emisor = players.get(i);
-        Jugador receptor = players.get(i + 1);
-        int capacidad = emisor.getPersonasQuePuedeProcesar();
+        Jugador emisor = jugadores.get(i);
+        Jugador receptor = jugadores.get(i + 1);
+
+        int capacidad = receptor.getPersonasQuePuedeProcesar(); // 🔥 cambio clave
         int movedPeople = 0;
 
-        if (i == 0) {
-            // El primer jugador recibe personas nuevas del exterior
-            receptor.recievePeople(capacidad, true);
-            movedPeople = capacidad;
-            enSistema += capacidad;
-        } else {
-            for (int j = 0; j < capacidad; j++) {
-                if (!emisor.getColaProcesamiento().colaVacia()) {
-                    receptor.recieve(emisor.remove());
-                    movedPeople++;
-                }
+        // mover según capacidad del RECEPTOR
+        for (int j = 0; j < capacidad; j++) {
+            if (!emisor.getColaProcesamiento().colaVacia()) {
+                receptor.recibirMonedas(emisor.eliminarMonedas());
+                movedPeople++;
             }
         }
 
-        if (i == players.size() - 2) {   // último eslabón (i=8 cuando hay 10 jugadores)
+        // salida del sistema
+        if (i == jugadores.size() - 2) {
             procesados += movedPeople;
             enSistema -= movedPeople;
             troughput.add(procesados);
         }
+
         emisor.addMoveHistory(movedPeople);
     }
 
-    public boolean isGameOver() {
+
+
+
+
+    public boolean JuegoTerminado() {
         return turnos == 20;
     }
 
-    // Getters
-    public ArrayList<Jugador> getPlayers() { return players; }
-    public ArrayList<Integer> getTroughput() { return troughput; }
-    public ArrayList<Integer> getNumberInSystem() { return numberInSystem; }
-    public int getTurnos() { return turnos; }
+    //GETTERS
+    public ArrayList<Jugador> getPlayers() {
+        return jugadores;
+    }
+
+
+
+
+
+    //CAMBIAR NOMBRES
+    public ArrayList<Integer> getTroughput() {
+        return troughput;
+    }
+
+    public ArrayList<Integer> getNumberInSystem() {
+        return numberInSystem;
+    }
+
+    public int getTurnos() {
+        return turnos;
+    }
 }

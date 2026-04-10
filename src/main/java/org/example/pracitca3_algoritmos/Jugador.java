@@ -5,7 +5,9 @@ import java.util.ArrayList;
 public class Jugador {
     private Dado dado;
     private int personasQuePuedeProcesar;
-    private ColaCircular<Jugadores> colaProcesamiento;
+    private ColaCircular<Moneda> colaProcesamiento;
+
+    //modificar names
     private ArrayList<Integer> rollHistory;
     private ArrayList<Integer> moveHistory;
 
@@ -17,40 +19,50 @@ public class Jugador {
         moveHistory=new ArrayList<>();
     }
 
-    public ArrayList<Integer> getRollHistory(){
-        return rollHistory;
+
+
+    //modificar names
+
+    public void addRollHistory(int n){
+        rollHistory.add(n);
     }
 
-    public ArrayList<Integer> getMoveHistory(){
-        return moveHistory;
+    public void addMoveHistory(int n){
+        moveHistory.add(n);
     }
 
-    public void addRollHistory(int n){rollHistory.add(n);}
-    public void addMoveHistory(int n){moveHistory.add(n);}
+
 
     public void tirarDado(){
         dado.tirar();
         setPersonasQuePuedeProcesar(dado.getValor());
     }
-    public void recievePeople(int recibidos, boolean nuevas){
-        for(int i=0; i< recibidos; i++){
-            Jugadores p = new Jugadores(nuevas);
-            colaProcesamiento.insertar(p);
 
+    public void ingresarMonedas(int recibidos, boolean nuevas){
+        for(int i=0; i<recibidos; i++){
+            Moneda p = new Moneda(nuevas);
+            colaProcesamiento.insertar(p);
         }
     }
 
-    public void recieve(Jugadores p){
+    public void recibirMonedas(Moneda p){
         colaProcesamiento.insertar(p);
     }
 
-    public Jugadores remove(){
+    public Moneda eliminarMonedas(){
         return colaProcesamiento.eliminar();
     }
 
+
+
+
+
+
+    //REVISAR QUE HACE ESTO??
+
     public void recievePeople(int recibidos){
         for(int i=0; i< recibidos; i++){
-            Jugadores p = new Jugadores();
+            Moneda p = new Moneda();
             colaProcesamiento.insertar(p);
         }
     }
@@ -63,8 +75,14 @@ public class Jugador {
         }
     }
 
-    //SETTERS
-    public void setColaProcesamiento(ColaCircular<Jugadores> colaProcesamiento) {
+
+
+
+
+
+    //SETTERS Y GETTERS
+
+    public void setColaProcesamiento(ColaCircular<Moneda> colaProcesamiento) {
         this.colaProcesamiento = colaProcesamiento;
     }
 
@@ -75,13 +93,12 @@ public class Jugador {
     public void setPersonasQuePuedeProcesar(int personasQuePuedeProcesar) {
         this.personasQuePuedeProcesar = personasQuePuedeProcesar;
     }
-    //GETTERS
 
     public int getPersonasQuePuedeProcesar() {
         return personasQuePuedeProcesar;
     }
 
-    public ColaCircular<Jugadores> getColaProcesamiento() {
+    public ColaCircular<Moneda> getColaProcesamiento() {
         return colaProcesamiento;
     }
 
@@ -89,7 +106,19 @@ public class Jugador {
         return dado;
     }
 
+
+    //MODIFICAR NAMES
+
+    public ArrayList<Integer> getRollHistory(){
+        return rollHistory;
+    }
+
+    public ArrayList<Integer> getMoveHistory(){
+        return moveHistory;
+    }
+
+
     public String toString(){
-        return "🤖"+colaProcesamiento.toString()+dado;
+        return "Jugador "+colaProcesamiento.toString()+dado;
     }
 }

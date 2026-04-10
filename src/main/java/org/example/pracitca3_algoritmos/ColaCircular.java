@@ -5,14 +5,14 @@ public class ColaCircular<T> {
     private int inicio;
     private int fin;
     private int max;
-    private int size;          // número actual de elementos
+    private int tamano;
 
     public ColaCircular(int max) {
         this.max = max;
         this.cola = (T[]) new Object[max];
         this.inicio = 0;
         this.fin = 0;
-        this.size = 0;
+        this.tamano = 0;
     }
 
     public ColaCircular() {
@@ -20,61 +20,60 @@ public class ColaCircular<T> {
     }
 
     public void insertar(T obj) {
-        if (size == max) {
-            System.out.println("desbordamiento");
+        if (colaLlena()) {
+            System.out.println("Desbordamiento");
             return;
         }
         cola[fin] = obj;
         fin = (fin + 1) % max;
-        size++;
+        tamano++;
     }
 
     public T eliminar() {
-        if (size == 0) {
-            System.out.println("subdesbordamiento");
+        if (colaVacia()) {
+            System.out.println("Subdesbordamiento");
             return null;
         }
         T obj = cola[inicio];
         cola[inicio] = null;
         inicio = (inicio + 1) % max;
-        size--;
+        tamano--;
         return obj;
     }
 
     public T verUltimo() {
-        if (size == 0) return null;
+        if (tamano == 0) return null;
         int lastIndex = (fin - 1 + max) % max;
         return cola[lastIndex];
     }
 
     public boolean colaLlena() {
-        return size == max;
+        return tamano == max;
     }
 
     public boolean colaVacia() {
-        return size == 0;
+        return tamano == 0;
     }
 
-    public int size() {
-        return size;
+    public int getTamano() {
+        return tamano;
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         int index = inicio;
-        for (int i = 0; i < size; i++) {
+        for (int i = 0; i < tamano; i++) {
             sb.append(cola[index]);
             index = (index + 1) % max;
         }
         return sb.toString();
     }
 
-    // Devuelve solo los elementos reales, en orden FIFO
     public Object[] toArray() {
-        Object[] result = new Object[size];
+        Object[] result = new Object[tamano];
         int index = inicio;
-        for (int i = 0; i < size; i++) {
+        for (int i = 0; i < tamano; i++) {
             result[i] = cola[index];
             index = (index + 1) % max;
         }

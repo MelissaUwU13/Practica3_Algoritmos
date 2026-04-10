@@ -47,11 +47,11 @@ public class JuegoGUI {
             Label titulo = new Label("Jugador " + (i + 1));
             titulo.setStyle("-fx-text-fill: white;");
 
-            // Contenedor del jugador (imagen + capacidad)
+            //Contenedor del jugador
             VBox jugadorBox = new VBox();
             jugadorBox.setAlignment(Pos.CENTER);
 
-            // Contenedor de monedas (personas en cola)
+            //Contenedor de monedas
             FlowPane monedasPane = new FlowPane(5, 5);
             monedasPane.setPrefWrapLength(100);
 
@@ -134,7 +134,6 @@ public class JuegoGUI {
             VBox jugadorBox = (VBox) estacionBox.getChildren().get(1);
             jugadorBox.getChildren().clear();
             jugadorBox.getChildren().add(new JugadorGUI(jugador, i));
-
 
             //Actualizar las monedas
             FlowPane monedasPane = (FlowPane) estacionBox.getChildren().get(2);

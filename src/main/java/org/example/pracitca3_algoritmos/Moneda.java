@@ -15,12 +15,6 @@ public class Moneda {
         return nuevo;
     }
 
-
-    //lo uso??
-    public void setNuevo(boolean nuevo) {
-        this.nuevo = nuevo;
-    }
-
     public String toString(){
         return (nuevo)?"@":"0";
     }

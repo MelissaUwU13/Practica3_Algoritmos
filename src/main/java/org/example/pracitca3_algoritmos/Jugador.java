@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Jugador {
     private Dado dado;
-    private int personasQuePuedeProcesar;
+    private int MonedasAProcesar;
     private ColaCircular<Moneda> colaProcesamiento;
     private ArrayList<Integer> tirarHistorial;
     private ArrayList<Integer> moverHistorial;
@@ -12,12 +12,13 @@ public class Jugador {
     //Constructor
     public Jugador(){
         this.dado=new Dado();
-        personasQuePuedeProcesar=0;
+        MonedasAProcesar=0;
         colaProcesamiento=new ColaCircular<>(100);
         tirarHistorial=new ArrayList<>();
         moverHistorial=new ArrayList<>();
     }
 
+    //Metodos para agregar la informacion del jugador para la grafica 1
     public void addTirarHistorial(int n){
         tirarHistorial.add(n);
     }
@@ -28,9 +29,10 @@ public class Jugador {
 
     public void tirarDado(){
         dado.tirar();
-        setPersonasQuePuedeProcesar(dado.getValor());
+        setMonedasAProcesar(dado.getValor());
     }
 
+    //Metodos para las monedas
     public void ingresarMonedas(int recibidos, boolean nuevas){
         for(int i=0; i<recibidos; i++){
             Moneda p = new Moneda(nuevas);
@@ -49,12 +51,12 @@ public class Jugador {
 
     //SETTERS Y GETTERS
 
-    public void setPersonasQuePuedeProcesar(int personasQuePuedeProcesar) {
-        this.personasQuePuedeProcesar = personasQuePuedeProcesar;
+    public void setMonedasAProcesar(int MonedasAProcesar) {
+        this.MonedasAProcesar = MonedasAProcesar;
     }
 
-    public int getPersonasQuePuedeProcesar() {
-        return personasQuePuedeProcesar;
+    public int getMonedasAProcesar() {
+        return MonedasAProcesar;
     }
 
     public ColaCircular<Moneda> getColaProcesamiento() {

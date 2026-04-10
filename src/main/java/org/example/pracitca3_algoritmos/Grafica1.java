@@ -13,7 +13,6 @@ public class Grafica1 extends VBox {
     private ComboBox<String> selectorJugador;
     private TheDiceGame juego; //referencia al juego
 
-    //GRAFICA DE LO QUE LE SALIO EN EL DADO Y LO QUE RECIBIO
 
     public Grafica1(TheDiceGame juego) {
         this.juego = juego;

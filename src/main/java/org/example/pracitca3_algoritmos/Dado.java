@@ -7,7 +7,6 @@ public class Dado {
     private int numeroCaras;
 
     //constructores
-
     public Dado(){
         this.numeroCaras=6;
         this.valor=1;

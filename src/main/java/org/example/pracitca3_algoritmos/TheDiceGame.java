@@ -51,7 +51,7 @@ public class TheDiceGame {
 
         for (Jugador p : jugadores) {
             p.tirarDado();
-            p.addTirarHistorial(p.getPersonasQuePuedeProcesar());
+            p.addTirarHistorial(p.getMonedasAProcesar());
         }
     }
 
@@ -65,7 +65,7 @@ public class TheDiceGame {
         }
 
         Jugador primero = jugadores.get(0);
-        int capacidad = primero.getPersonasQuePuedeProcesar();
+        int capacidad = primero.getMonedasAProcesar();
         primero.ingresarMonedas(capacidad, true);
         primero.addMoverHistorial(capacidad);
         enSistema += capacidad;
@@ -84,7 +84,7 @@ public class TheDiceGame {
     public void movimientoDados(int i) {
         Jugador emisor = jugadores.get(i);
         Jugador receptor = jugadores.get(i + 1);
-        int capacidad = receptor.getPersonasQuePuedeProcesar(); // usa capacidad del receptor
+        int capacidad = receptor.getMonedasAProcesar(); // usa capacidad del receptor
         int monedasMovidas = 0;
 
         for (int j = 0; j < capacidad; j++) {

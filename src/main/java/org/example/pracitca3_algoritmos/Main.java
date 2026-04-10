@@ -34,8 +34,8 @@ public class Main extends Application {
 
         //Este boton nos manda a otro Stage de la clase Juego y cambia de ventana
         btnJugar.setOnAction(e -> {
-            JuegoGUI vista = new JuegoGUI(stage);
-            vista.start(stage);
+            Controlador controlador = new Controlador(stage);
+            controlador.iniciar();
         });
 
         //guardamos los botones en un hbox y lo centramos

@@ -4,11 +4,9 @@ import java.util.ArrayList;
 
 public class TheDiceGame {
     private ArrayList<Jugador> jugadores;
-
     private ArrayList<Integer> troughput;
     private ArrayList<Integer> NumeroSistema;
     private ArrayList<ArrayList<Integer>> ActividadHistorial;
-
     private int turnos;
     private int procesados;
     private int enSistema;
@@ -23,19 +21,16 @@ public class TheDiceGame {
         turnos = 0;
         procesados = 0;
 
-        //cambiar nombres
         troughput = new ArrayList<>();
         NumeroSistema = new ArrayList<>();
         NumeroSistema.add(36);
         ActividadHistorial = new ArrayList<>();
-
         enSistema = 36;
 
         //creamos los jugadores
         iniciarJugadores();
         agregarMonedas();
     }
-
 
     public void iniciarJugadores() {
         for (int i = 0; i < 10; i++) {
@@ -49,7 +44,6 @@ public class TheDiceGame {
             jugadores.get(i).ingresarMonedas(4, false);
         }
     }
-
 
     //tirar el dado
     public void tirar() {
@@ -73,6 +67,7 @@ public class TheDiceGame {
         Jugador primero = jugadores.get(0);
         int capacidad = primero.getPersonasQuePuedeProcesar();
         primero.ingresarMonedas(capacidad, true);
+        primero.addMoverHistorial(capacidad);
         enSistema += capacidad;
 
         ArrayList<Integer> snapshot = new ArrayList<>();
@@ -86,30 +81,28 @@ public class TheDiceGame {
     }
 
 
-    //movimiento de dados
     public void movimientoDados(int i) {
         Jugador emisor = jugadores.get(i);
         Jugador receptor = jugadores.get(i + 1);
+        int capacidad = receptor.getPersonasQuePuedeProcesar(); // usa capacidad del receptor
+        int monedasMovidas = 0;
 
-        int capacidad = receptor.getPersonasQuePuedeProcesar();
-        int MonedasMovidas = 0;
-
-        //mover según capacidad del RECEPTOR
         for (int j = 0; j < capacidad; j++) {
             if (!emisor.getColaProcesamiento().colaVacia()) {
                 receptor.recibirMonedas(emisor.eliminarMonedas());
-                MonedasMovidas++;
+                monedasMovidas++;
             }
         }
 
-        //salida del sistema
+        //Registrar en el receptor las monedas que recibe
+        receptor.addMoverHistorial(monedasMovidas);
+
+        //Si es el último eslabón (i=8), las monedas salen del sistema
         if (i == jugadores.size() - 2) {
-            procesados += MonedasMovidas;
-            enSistema -= MonedasMovidas;
+            procesados += monedasMovidas;
+            enSistema -= monedasMovidas;
             troughput.add(procesados);
         }
-
-        emisor.addMoverHistorial(MonedasMovidas);
     }
 
 

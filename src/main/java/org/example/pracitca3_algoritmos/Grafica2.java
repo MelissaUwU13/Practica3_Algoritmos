@@ -18,7 +18,7 @@ public class Grafica2 extends VBox {
                 "-fx-background-color: rgb(114,164,239);" +
                 "-fx-font-size: 15;" +
                 "-fx-font-family: 'Book Antiqua';" +
-                "-fx-text-fill: #000000;" +
+                "-fx-text-fill: #ffffff;" +
                 "-fx-font-weight: bold;" );
         this.setAlignment(Pos.CENTER);
         this.getChildren().addAll(grafica, regresar);

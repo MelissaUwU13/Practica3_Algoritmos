@@ -24,6 +24,7 @@ public class GraficaBase extends VBox {
         GraficaBarras.setTitle(titulo);
 
         GraficaBarras.setLegendVisible(false);
+        GraficaBarras.setAnimated(false);
 
         series = new XYChart.Series<>();
         GraficaBarras.getData().add(series);

@@ -62,7 +62,6 @@ public class ColaCircular<T> {
         return dato;
     }
 
-    // ✅ ahora usa lógica correcta sin tamano
     public boolean colaLlena() {
         return (fin == cola.length - 1 && inicio == 0) || (fin + 1 == inicio);
     }
@@ -76,9 +75,11 @@ public class ColaCircular<T> {
             return 0;
         }
 
-        if (fin >= inicio) {
+        else if (fin >= inicio) {
             return fin - inicio + 1;
-        } else {
+        }
+
+        else {
             return (cola.length - inicio) + (fin + 1);
         }
     }
@@ -100,15 +101,15 @@ public class ColaCircular<T> {
     }
 
     public Object[] toArray() {
-        int size = getTamano();
-        Object[] result = new Object[size];
+        int tamano = getTamano();
+        Object[] resultado = new Object[tamano];
 
         int index = inicio;
-        for (int i = 0; i < size; i++) {
-            result[i] = cola[index];
+        for (int i = 0; i < tamano; i++) {
+            resultado[i] = cola[index];
             index = (index + 1) % cola.length;
         }
 
-        return result;
+        return resultado;
     }
 }

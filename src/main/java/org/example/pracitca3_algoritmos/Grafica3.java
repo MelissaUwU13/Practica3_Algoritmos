@@ -10,7 +10,7 @@ public class Grafica3 extends VBox {
     private Button back;
 
     public Grafica3() {
-        graph = new GraficaBase("Número en sistema", "Personas");
+        graph = new GraficaBase("Número en sistema", "Monedas");
         back = new Button("<< Volver");
         back.setStyle("-fx-border-radius: 10;" +
                 "-fx-border-color: rgb(76,100,228);" +
@@ -26,7 +26,7 @@ public class Grafica3 extends VBox {
 
     public void update(TheDiceGame juego) {
         ArrayList<Integer> numberInSystem = juego.getNumeroSistema();
-        graph.actualizarGrafica(numberInSystem, "Personas en el sistema (WIP)");
+        graph.actualizarGrafica(numberInSystem, "Monedas en el sistema (WIP)");
     }
 
     public Button getBack() { return back; }

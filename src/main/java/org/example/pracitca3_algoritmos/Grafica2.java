@@ -10,7 +10,7 @@ public class Grafica2 extends VBox {
     private Button regresar;
 
     public Grafica2() {
-        grafica = new GraficaBase("Throughput", "Personas procesadas");
+        grafica = new GraficaBase("Throughput", "Monedas procesadas");
         regresar = new Button("<< Volver");
         regresar.setStyle("-fx-border-radius: 10;" +
                 "-fx-border-color: rgb(76,100,228);" +
